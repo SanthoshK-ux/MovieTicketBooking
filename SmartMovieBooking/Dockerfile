@@ -13,4 +13,4 @@ WORKDIR /app
 RUN mkdir -p /tmp/uploads/movies /tmp/uploads/food
 COPY --from=build /app/target/smart-movie-booking-1.0.0.jar app.jar
 EXPOSE 8080
-ENTRYPOINT ["java","-Djava.security.egd=file:/dev/./urandom","-jar","app.jar"]
+ENTRYPOINT ["java", "-Djava.security.egd=file:/dev/./urandom", "-jar", "app.jar"]
