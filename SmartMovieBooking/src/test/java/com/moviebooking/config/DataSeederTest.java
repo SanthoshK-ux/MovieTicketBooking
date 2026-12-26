@@ -37,25 +37,18 @@ class DataSeederTest {
     void adminPasswordDefaultsToAdmin123WhenBlank() throws Exception {
         UserRepository  users   = mock(UserRepository.class);
         MovieRepository movies  = mock(MovieRepository.class);
-
         when(users.findByEmail("admin@smartmovie.com")).thenReturn(Optional.empty());
         when(users.findByEmail("customer@smartmovie.com")).thenReturn(Optional.of(new User()));
         when(movies.count()).thenReturn(1L);
         when(movies.findAll()).thenReturn(List.of());
-
         PasswordEncoder encoder = mock(PasswordEncoder.class);
         when(encoder.encode("admin123")).thenReturn("hashed");
 
         new DataSeeder().seed(
-                users,
-                movies,
-                mock(TheatreRepository.class),
-                mock(ScreenRepository.class),
-                mock(ShowRepository.class),
-                mock(SeatRepository.class),
-                mock(FoodRepository.class),
-                encoder,
-                ""
+                users, movies,
+                mock(TheatreRepository.class), mock(ScreenRepository.class),
+                mock(ShowRepository.class),    mock(SeatRepository.class),
+                mock(FoodRepository.class),    encoder, ""
         ).run();
 
         verify(encoder).encode("admin123");
