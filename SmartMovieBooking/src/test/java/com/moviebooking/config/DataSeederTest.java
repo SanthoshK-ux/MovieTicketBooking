@@ -46,7 +46,6 @@ class DataSeederTest {
         PasswordEncoder encoder = mock(PasswordEncoder.class);
         when(encoder.encode("admin123")).thenReturn("hashed");
 
-        // No exception — blank password must fall back to "admin123"
         new DataSeeder().seed(
                 users,
                 movies,
