@@ -35,8 +35,10 @@ public class MovieController {
                        @RequestParam(required = false) String format) {
 
         List<Movie> all        = movieService.listForCustomers(search, genre, null);
-        List<Movie> nowShowing = all.stream().filter(m -> m.getStatus() == MovieStatus.NOW_SHOWING).toList();
-        List<Movie> upcoming   = all.stream().filter(m -> m.getStatus() == MovieStatus.UPCOMING).toList();
+        List<Movie> nowShowing = all.stream()
+                .filter(m -> m.getStatus() == MovieStatus.NOW_SHOWING).toList();
+        List<Movie> upcoming   = all.stream()
+                .filter(m -> m.getStatus() == MovieStatus.UPCOMING).toList();
         List<Movie> featured   = nowShowing.isEmpty()
                 ? all.stream().limit(3).toList()
                 : nowShowing.stream().limit(3).toList();
@@ -48,15 +50,15 @@ public class MovieController {
         model.addAttribute("genres",           movieService.allGenres());
         model.addAttribute("languages",        collectLanguages(all));
         model.addAttribute("formats",          collectFormats(all));
-        model.addAttribute("search",           nvl(search));
-        model.addAttribute("selectedGenre",    nvl(genre));
-        model.addAttribute("selectedLanguage", nvl(language));
-        model.addAttribute("selectedFormat",   nvl(format));
+        model.addAttribute("search",           s(search));
+        model.addAttribute("selectedGenre",    s(genre));
+        model.addAttribute("selectedLanguage", s(language));
+        model.addAttribute("selectedFormat",   s(format));
         model.addAttribute("posterOf",         movieService);
         return "customer/dashboard";
     }
 
-    // -------------------------------------------------------------- movie list
+    // ------------------------------------------------------------------ /movies
 
     @GetMapping("/movies")
     public String movies(Model model,
@@ -68,13 +70,11 @@ public class MovieController {
 
         List<Movie> all = movieService.listForCustomers(search, genre, status);
 
-        // Apply language filter if set
         if (language != null && !language.isBlank()) {
             all = all.stream()
                     .filter(m -> language.equalsIgnoreCase(m.getLanguage()))
                     .toList();
         }
-        // Apply format filter if set
         if (format != null && !format.isBlank()) {
             final String fmt = format;
             all = all.stream()
@@ -90,16 +90,16 @@ public class MovieController {
         model.addAttribute("genres",           movieService.allGenres());
         model.addAttribute("languages",        collectLanguages(allMovies));
         model.addAttribute("formats",          collectFormats(allMovies));
-        model.addAttribute("search",           nvl(search));
-        model.addAttribute("selectedGenre",    nvl(genre));
-        model.addAttribute("selectedLanguage", nvl(language));
-        model.addAttribute("selectedFormat",   nvl(format));
-        model.addAttribute("selectedStatus",   nvl(status));
+        model.addAttribute("search",           s(search));
+        model.addAttribute("selectedGenre",    s(genre));
+        model.addAttribute("selectedLanguage", s(language));
+        model.addAttribute("selectedFormat",   s(format));
+        model.addAttribute("selectedStatus",   s(status));
         model.addAttribute("posterOf",         movieService);
         return "customer/movies";
     }
 
-    // ------------------------------------------------------------ movie details
+    // ------------------------------------------------------------------ /movies/{id}
 
     @GetMapping("/movies/{id}")
     public String movieDetails(@PathVariable Long id, Model model, Principal principal) {
@@ -123,11 +123,9 @@ public class MovieController {
         return "customer/movie-details";
     }
 
-    // ---------------------------------------------------------------- helpers
+    // ------------------------------------------------------------------ helpers
 
-    private String nvl(String s) {
-        return s == null ? "" : s;
-    }
+    private static String s(String v) { return v == null ? "" : v; }
 
     private Set<String> collectLanguages(List<Movie> movies) {
         Set<String> set = new LinkedHashSet<>();
