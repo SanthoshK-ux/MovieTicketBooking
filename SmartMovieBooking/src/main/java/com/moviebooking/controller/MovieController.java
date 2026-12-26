@@ -25,8 +25,6 @@ public class MovieController {
         this.bookingService = bookingService;
     }
 
-    // ------------------------------------------------------------------ home
-
     @GetMapping("/")
     public String home(Model model,
                        @RequestParam(required = false) String search,
@@ -35,13 +33,10 @@ public class MovieController {
                        @RequestParam(required = false) String format) {
 
         List<Movie> all        = movieService.listForCustomers(search, genre, null);
-        List<Movie> nowShowing = all.stream()
-                .filter(m -> m.getStatus() == MovieStatus.NOW_SHOWING).toList();
-        List<Movie> upcoming   = all.stream()
-                .filter(m -> m.getStatus() == MovieStatus.UPCOMING).toList();
-        List<Movie> featured   = nowShowing.isEmpty()
-                ? all.stream().limit(3).toList()
-                : nowShowing.stream().limit(3).toList();
+        List<Movie> nowShowing = all.stream().filter(m -> m.getStatus() == MovieStatus.NOW_SHOWING).toList();
+        List<Movie> upcoming   = all.stream().filter(m -> m.getStatus() == MovieStatus.UPCOMING).toList();
+        List<Movie> featured   = nowShowing.isEmpty() ? all.stream().limit(3).toList()
+                                                      : nowShowing.stream().limit(3).toList();
 
         model.addAttribute("nowShowing",       nowShowing);
         model.addAttribute("upcoming",         upcoming);
@@ -58,8 +53,6 @@ public class MovieController {
         return "customer/dashboard";
     }
 
-    // ------------------------------------------------------------------ /movies
-
     @GetMapping("/movies")
     public String movies(Model model,
                          @RequestParam(required = false) String search,
@@ -68,25 +61,18 @@ public class MovieController {
                          @RequestParam(required = false) String format,
                          @RequestParam(required = false) String status) {
 
-        List<Movie> all = movieService.listForCustomers(search, genre, status);
-
+        List<Movie> filtered = movieService.listForCustomers(search, genre, status);
         if (language != null && !language.isBlank()) {
-            all = all.stream()
-                    .filter(m -> language.equalsIgnoreCase(m.getLanguage()))
-                    .toList();
+            filtered = filtered.stream().filter(m -> language.equalsIgnoreCase(m.getLanguage())).toList();
         }
         if (format != null && !format.isBlank()) {
-            final String fmt = format;
-            all = all.stream()
-                    .filter(m -> m.getFormats() != null && m.getFormats().contains(fmt))
-                    .toList();
+            filtered = filtered.stream().filter(m -> m.getFormats() != null && m.getFormats().contains(format)).toList();
         }
 
         List<Movie> allMovies = movieService.findAll();
-
-        model.addAttribute("movies",           all);
-        model.addAttribute("nowShowing",       all.stream().filter(m -> m.getStatus() == MovieStatus.NOW_SHOWING).toList());
-        model.addAttribute("upcoming",         all.stream().filter(m -> m.getStatus() == MovieStatus.UPCOMING).toList());
+        model.addAttribute("movies",           filtered);
+        model.addAttribute("nowShowing",       filtered.stream().filter(m -> m.getStatus() == MovieStatus.NOW_SHOWING).toList());
+        model.addAttribute("upcoming",         filtered.stream().filter(m -> m.getStatus() == MovieStatus.UPCOMING).toList());
         model.addAttribute("genres",           movieService.allGenres());
         model.addAttribute("languages",        collectLanguages(allMovies));
         model.addAttribute("formats",          collectFormats(allMovies));
@@ -99,12 +85,10 @@ public class MovieController {
         return "customer/movies";
     }
 
-    // ------------------------------------------------------------------ /movies/{id}
-
     @GetMapping("/movies/{id}")
     public String movieDetails(@PathVariable Long id, Model model, Principal principal) {
-        Movie      movie  = movieService.findById(id);
-        List<Show> shows  = bookingService.showsForMovie(id);
+        Movie      movie = movieService.findById(id);
+        List<Show> shows = bookingService.showsForMovie(id);
 
         Map<Long, Integer> totalSeats  = new HashMap<>();
         Map<Long, Integer> bookedSeats = new HashMap<>();
@@ -123,28 +107,19 @@ public class MovieController {
         return "customer/movie-details";
     }
 
-    // ------------------------------------------------------------------ helpers
-
     private static String s(String v) { return v == null ? "" : v; }
 
     private Set<String> collectLanguages(List<Movie> movies) {
         Set<String> set = new LinkedHashSet<>();
-        movies.forEach(m -> {
-            if (m.getLanguage() != null && !m.getLanguage().isBlank())
-                set.add(m.getLanguage());
-        });
+        movies.forEach(m -> { if (m.getLanguage() != null && !m.getLanguage().isBlank()) set.add(m.getLanguage()); });
         return set;
     }
 
     private Set<String> collectFormats(List<Movie> movies) {
         Set<String> set = new LinkedHashSet<>();
         movies.forEach(m -> {
-            if (m.getFormats() != null && !m.getFormats().isBlank()) {
-                for (String f : m.getFormats().split(",")) {
-                    String t = f.trim();
-                    if (!t.isEmpty()) set.add(t);
-                }
-            }
+            if (m.getFormats() != null && !m.getFormats().isBlank())
+                for (String f : m.getFormats().split(",")) { String t = f.trim(); if (!t.isEmpty()) set.add(t); }
         });
         return set;
     }
