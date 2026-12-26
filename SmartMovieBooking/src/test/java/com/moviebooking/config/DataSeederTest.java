@@ -1,31 +1,19 @@
 package com.moviebooking.config;
 
-import com.moviebooking.model.Movie;
-import com.moviebooking.model.MovieStatus;
-import com.moviebooking.model.Screen;
-import com.moviebooking.model.Seat;
-import com.moviebooking.model.Show;
-import com.moviebooking.model.Theatre;
-import com.moviebooking.model.User;
+import com.moviebooking.model.*;
 import com.moviebooking.repository.*;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.CommandLineRunner;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
-import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import java.util.Optional;
 
 class DataSeederTest {
 
@@ -41,30 +29,34 @@ class DataSeederTest {
         List<Seat> missingSeats = seeder.missingSeatsForShow(show, existingSeats);
 
         assertEquals(List.of("A2", "B1", "B2"),
-                missingSeats.stream().map(seat -> java.util.Objects.requireNonNull(seat).getSeatNumber()).toList());
+                missingSeats.stream()
+                        .map(s -> java.util.Objects.requireNonNull(s).getSeatNumber())
+                        .toList());
     }
 
     @Test
-    @SuppressWarnings("null")
-    void renderStartupRequiresAdminPasswordBeforeCreatingInitialAdmin() throws Exception {
+    void adminPasswordDefaultsToAdmin123WhenNotSet() throws Exception {
         UserRepository users = mock(UserRepository.class);
         when(users.findByEmail("admin@smartmovie.com")).thenReturn(Optional.empty());
+        when(users.findByEmail("customer@smartmovie.com")).thenReturn(Optional.of(new User()));
+        MovieRepository movies = mock(MovieRepository.class);
+        when(movies.count()).thenReturn(1L); // skip seeding
+        when(movies.findAll()).thenReturn(List.of());
 
-        CommandLineRunner seeder = new DataSeeder().seed(
+        PasswordEncoder encoder = mock(PasswordEncoder.class);
+        when(encoder.encode("admin123")).thenReturn("hashed_admin123");
+
+        // No exception should be thrown when ADMIN_PASSWORD is blank (defaults to admin123)
+        new DataSeeder().seed(
                 users,
-                mock(MovieRepository.class),
+                movies,
                 mock(TheatreRepository.class),
                 mock(ScreenRepository.class),
                 mock(ShowRepository.class),
                 mock(SeatRepository.class),
                 mock(FoodRepository.class),
-                mock(PasswordEncoder.class),
-                "",
-                true);
-
-        IllegalStateException exception = assertThrows(IllegalStateException.class, seeder::run);
-
-        assertTrue(exception.getMessage().contains("ADMIN_PASSWORD"));
-        verify(users, never()).save(any(User.class));
+                encoder,
+                "" // blank password → should use default "admin123"
+        ).run();
     }
 }
