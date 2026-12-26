@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3f1407"/><stop offset="1" stop-color="#0a0403"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="50%">
+      <stop offset="0" stop-color="#f97316" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#0a0403" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0403" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#0a0403" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#0a0403" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)"/>
+  <rect width="300" height="450" fill="url(#glow)"/>
+  <circle cx="150" cy="170" r="70" fill="#f97316" opacity=".55"/><circle cx="150" cy="170" r="36" fill="#fde047" opacity=".85"/><circle cx="95" cy="110" r="3" fill="#fde047"/><circle cx="210" cy="130" r="2.5" fill="#fff"/><circle cx="115" cy="235" r="2" fill="#fde047"/>
+  <rect y="210" width="300" height="240" fill="url(#fade)"/>
+  <rect x="18" y="18" width="150" height="24" rx="12" fill="rgba(0,0,0,0.6)" stroke="#fde047" stroke-width="1"/>
+  <text x="93" y="34" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#fde047">IMAX 70MM · 9.0★</text>
+  <text x="150" y="340" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="25" font-weight="900" letter-spacing="1.5" fill="#ffffff">OPPENHEIMER</text>
+  <text x="150" y="366" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.8" fill="#fde047">THE WORLD FOREVER CHANGES</text>
+  <line x1="65" y1="382" x2="235" y2="382" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+  <text x="150" y="405" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#cbd5e1">Drama · History · English</text>
+</svg>

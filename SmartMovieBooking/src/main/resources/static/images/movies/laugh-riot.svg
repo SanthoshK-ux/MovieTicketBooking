@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2c0b"/><stop offset="1" stop-color="#120d04"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)"/>
+  <circle cx="150" cy="170" r="80" fill="#d4af37"/>
+  <circle cx="122" cy="150" r="10" fill="#120d04"/>
+  <circle cx="178" cy="150" r="10" fill="#120d04"/>
+  <path d="M110 190 Q150 235 190 190" fill="none" stroke="#120d04" stroke-width="8" stroke-linecap="round"/>
+  <g fill="#f3f3f7">
+    <text x="70" y="300" font-family="Segoe UI, sans-serif" font-size="42" font-weight="800">HA</text>
+    <text x="150" y="320" font-family="Segoe UI, sans-serif" font-size="42" font-weight="800">HA</text>
+    <text x="220" y="300" font-family="Segoe UI, sans-serif" font-size="42" font-weight="800">!</text>
+  </g>
+  <text x="150" y="385" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="34"
+        font-weight="800" fill="#f3f3f7">LAUGH RIOT</text>
+  <text x="150" y="410" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15"
+        fill="#d9c37a">Comedy · Upcoming</text>
+</svg>

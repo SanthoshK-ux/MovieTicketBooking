@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22242c"/><stop offset="1" stop-color="#07080c"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)"/>
+  <g fill="none" stroke="#5c6a80" stroke-width="3" opacity=".8">
+    <path d="M70 120 Q150 100 230 120"/>
+    <path d="M70 150 Q150 135 230 150"/>
+    <path d="M70 180 Q150 170 230 180"/>
+  </g>
+  <circle cx="150" cy="250" r="56" fill="none" stroke="#ff5470" stroke-width="5"/>
+  <line x1="112" y1="212" x2="188" y2="288" stroke="#ff5470" stroke-width="5"/>
+  <text x="150" y="380" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="27"
+        font-weight="800" fill="#f3f3f7">THE SILENT ECHO</text>
+  <text x="150" y="406" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15"
+        fill="#9aa3b5">Thriller · Now Showing</text>
+</svg>

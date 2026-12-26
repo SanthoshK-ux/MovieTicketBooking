@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/navbar :: head('Login')}"></head>
+<body class="auth-page">
+<div class="auth-box">
+  <div class="text-center mb-4">
+    <img th:src="@{/images/logo/logo.svg}" width="52" height="52" alt="logo" class="mb-2">
+    <h4 class="fw-bold mb-0">Welcome Back!</h4>
+    <p class="text-muted small">Sign in to book movies, order food & more</p>
+  </div>
+
+  <div th:if="${param.error}"      class="alert alert-danger  py-2 small"><i class="bi bi-exclamation-circle me-1"></i>Invalid email or password.</div>
+  <div th:if="${param.logout}"     class="alert alert-info    py-2 small"><i class="bi bi-check-circle me-1"></i>You've been logged out.</div>
+  <div th:if="${param.registered}" class="alert alert-success py-2 small"><i class="bi bi-check-circle me-1"></i>Account created! Please sign in.</div>
+  <div th:if="${param.denied}"     class="alert alert-warning py-2 small"><i class="bi bi-shield-x me-1"></i>Access denied.</div>
+
+  <form th:action="@{/login}" method="post">
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+        <input type="email" name="username" class="form-control" placeholder="you@example.com" required autofocus>
+      </div>
+    </div>
+    <div class="mb-4">
+      <label class="form-label">Password</label>
+      <div class="input-group">
+        <span class="input-group-text"><i class="bi bi-lock"></i></span>
+        <input type="password" id="pwd" name="password" class="form-control" placeholder="••••••••" required>
+        <button class="btn btn-ghost" type="button" onclick="togglePwd('pwd',this)"><i class="bi bi-eye"></i></button>
+      </div>
+    </div>
+    <button class="btn btn-brand w-100 py-2" type="submit">
+      <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+    </button>
+  </form>
+
+  <p class="text-center small mt-3 mb-0">
+    New here? <a th:href="@{/register}" class="text-accent fw-bold">Create Account</a>
+  </p>
+  <hr>
+  <p class="text-center small text-muted mb-0">
+    Demo — Admin: <code>admin@smartmovie.com / admin123</code><br>
+    Customer: <code>customer@smartmovie.com / customer123</code>
+  </p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function togglePwd(id,btn){var i=document.getElementById(id),ic=btn.querySelector('i');i.type=i.type==='password'?'text':'password';ic.className=i.type==='password'?'bi bi-eye':'bi bi-eye-slash';}
+</script>
+</body>
+</html>

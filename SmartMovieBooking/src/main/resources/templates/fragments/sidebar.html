@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<aside th:fragment="sidebar(active)" class="smb-sidebar">
+    <div class="smb-sidebar-brand">
+        <i class="bi bi-camera-reels me-2"></i>Admin Console
+    </div>
+    <nav class="nav flex-column">
+        <a class="nav-link smb-sidebar-link" th:classappend="${active}=='dashboard' ? 'active'"
+           th:href="@{/admin/dashboard}"><i class="bi bi-speedometer2 me-2"></i>Dashboard</a>
+        <a class="nav-link smb-sidebar-link" th:classappend="${active}=='movies' ? 'active'"
+           th:href="@{/admin/movies}"><i class="bi bi-film me-2"></i>Movies &amp; Posters</a>
+        <a class="nav-link smb-sidebar-link" th:classappend="${active}=='shows' ? 'active'"
+           th:href="@{/admin/shows}"><i class="bi bi-calendar-event me-2"></i>Shows &amp; Screens</a>
+        <a class="nav-link smb-sidebar-link" th:classappend="${active}=='food' ? 'active'"
+           th:href="@{/admin/food}"><i class="bi bi-cup-straw me-2"></i>Food Management</a>
+        <a class="nav-link smb-sidebar-link" th:classappend="${active}=='queue' ? 'active'"
+           th:href="@{/admin/queue}"><i class="bi bi-list-ol me-2"></i>Queue Monitor</a>
+        <a class="nav-link smb-sidebar-link" th:classappend="${active}=='scanner' ? 'active'"
+           th:href="@{/admin/scanner}"><i class="bi bi-qr-code-scan me-2"></i>Ticket Scanner</a>
+        <a class="nav-link smb-sidebar-link" th:classappend="${active}=='feedback' ? 'active'"
+           th:href="@{/admin/feedback}"><i class="bi bi-chat-star me-2"></i>Feedback</a>
+        <hr class="border-secondary">
+        <a class="nav-link smb-sidebar-link" th:href="@{/}"><i class="bi bi-box-arrow-left me-2"></i>Back to Site</a>
+    </nav>
+</aside>
+</body>
+</html>

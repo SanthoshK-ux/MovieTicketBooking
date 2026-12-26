@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#082f49"/><stop offset="1" stop-color="#040b14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="50%">
+      <stop offset="0" stop-color="#06b6d4" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#040b14" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#040b14" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#040b14" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#040b14" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)"/>
+  <rect width="300" height="450" fill="url(#glow)"/>
+  <polygon points="150,70 195,255 105,255" fill="#06b6d4" opacity=".45"/><polygon points="150,95 178,245 122,245" fill="#f59e0b" opacity=".55"/><circle cx="150" cy="155" r="26" fill="#fff" opacity=".25"/>
+  <rect y="210" width="300" height="240" fill="url(#fade)"/>
+  <rect x="18" y="18" width="150" height="24" rx="12" fill="rgba(0,0,0,0.6)" stroke="#f59e0b" stroke-width="1"/>
+  <text x="93" y="34" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#f59e0b">IMAX 3D · 8.7★</text>
+  <text x="150" y="340" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="25" font-weight="900" letter-spacing="1.5" fill="#ffffff">KALKI 2898 AD</text>
+  <text x="150" y="366" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.8" fill="#f59e0b">THE FUTURE BEGINS</text>
+  <line x1="65" y1="382" x2="235" y2="382" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+  <text x="150" y="405" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#cbd5e1">Sci-Fi · Action · Telugu</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#282014"/><stop offset="1" stop-color="#110c07"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="200" fill="url(#bg)"/>
+  <path d="M115 70 L185 70 L178 168 L122 168 Z" fill="#f3f3f7"/>
+  <path d="M118 84 L182 84 L179 118 L121 118 Z" fill="#6f4a2a"/>
+  <path d="M185 90 Q215 96 208 122 Q203 142 182 140 L182 128 Q196 126 196 112 Q198 102 182 102 Z"
+        fill="#f3f3f7"/>
+  <path d="M140 60 q6 -12 0 -22 M150 64 q6 -12 0 -24 M160 60 q6 -12 0 -22" stroke="#a4a4b8"
+        stroke-width="4" fill="none" stroke-linecap="round"/>
+  <text x="150" y="196" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" fill="#d9c37a">Cappuccino</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#10251c"/><stop offset="1" stop-color="#060d0a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="50%">
+      <stop offset="0" stop-color="#10b981" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#060d0a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#060d0a" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#060d0a" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#060d0a" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)"/>
+  <rect width="300" height="450" fill="url(#glow)"/>
+  <polygon points="20,275 110,120 195,275" fill="#10b981" opacity=".45"/><polygon points="105,275 205,100 285,275" fill="#f59e0b" opacity=".35"/><polygon points="100,275 155,175 215,275" fill="#fff" opacity=".14"/>
+  <rect y="210" width="300" height="240" fill="url(#fade)"/>
+  <rect x="18" y="18" width="150" height="24" rx="12" fill="rgba(0,0,0,0.6)" stroke="#f59e0b" stroke-width="1"/>
+  <text x="93" y="34" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#f59e0b">DOLBY ATMOS · 9.3★</text>
+  <text x="150" y="340" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="32" font-weight="900" letter-spacing="1.5" fill="#ffffff">AMARAN</text>
+  <text x="150" y="366" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.8" fill="#f59e0b">A SOLDIER'S STORY OF VALOR</text>
+  <line x1="65" y1="382" x2="235" y2="382" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+  <text x="150" y="405" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#cbd5e1">Action · Biography · Tamil</text>
+</svg>

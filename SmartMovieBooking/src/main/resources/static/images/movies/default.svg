@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1b26"/><stop offset="1" stop-color="#0b0b10"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)"/>
+  <g fill="none" stroke="#3a3a4d" stroke-width="8">
+    <path d="M0 60 L45 90 L0 120 M0 150 L45 180 L0 210 M0 240 L45 270 L0 300 M0 330 L45 360 L0 390"/>
+    <path d="M300 60 L255 90 L300 120 M300 150 L255 180 L300 210 M300 240 L255 270 L300 300 M300 330 L255 360 L300 390"/>
+  </g>
+  <circle cx="150" cy="180" r="52" fill="none" stroke="#d4af37" stroke-width="6"/>
+  <path d="M138 156 L186 180 L138 204 Z" fill="#d4af37"/>
+  <text x="150" y="300" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="26"
+        font-weight="700" fill="#f3f3f7">SmartMovieBooking</text>
+  <text x="150" y="330" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="15"
+        fill="#a4a4b8">Poster coming soon</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#123021"/><stop offset="1" stop-color="#06110a"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)"/>
+  <path d="M60 430 L100 220 L130 300 L150 170 L175 290 L205 210 L240 430 Z"
+        fill="#0c2417" stroke="#43e97b" stroke-width="4"/>
+  <circle cx="150" cy="120" r="46" fill="#d4af37"/>
+  <path d="M118 96 Q150 70 182 96 Q168 118 150 108 Q132 118 118 96 Z" fill="#8a4fff"/>
+  <path d="M230 250 Q270 220 285 260 Q262 258 250 272 Z" fill="#43e97b"/>
+  <text x="150" y="335" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="34"
+        font-weight="800" fill="#f3f3f7">Dragon Keep</text>
+  <text x="150" y="364" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16"
+        fill="#8fd8a8">Fantasy · Now Showing</text>
+</svg>

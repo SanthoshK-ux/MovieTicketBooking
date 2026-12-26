@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c1a10"/><stop offset="1" stop-color="#140b06"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="200" fill="url(#bg)"/>
+  <rect x="90" y="90" width="120" height="70" rx="8" fill="#5b3a1e"/>
+  <path d="M90 100 Q150 128 210 100 L210 90 Q150 118 90 90 Z" fill="#7a4a24"/>
+  <path d="M132 96 Q150 128 168 96 Q160 108 150 104 Q140 108 132 96 Z" fill="#f4c33a"/>
+  <circle cx="150" cy="92" r="4" fill="#ff9e3d"/><circle cx="176" cy="96" r="3" fill="#ff9e3d"/>
+  <circle cx="124" cy="98" r="3" fill="#ff9e3d"/>
+  <text x="150" y="192" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" fill="#d9c37a">Choco Lava Brownie</text>
+</svg>

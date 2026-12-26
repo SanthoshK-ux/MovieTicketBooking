@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/navbar :: head('Movies')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<main class="container py-4 flex-grow-1">
+  <div class="row g-4">
+    <!-- LEFT BOOKMYSHOW FILTERS SIDEBAR -->
+    <aside class="col-lg-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0">Filters</h5>
+        <a th:href="@{/movies}" class="small text-accent fw-semibold">Clear All</a>
+      </div>
+
+      <!-- Status -->
+      <div class="bms-filter-card">
+        <div class="fw-semibold small mb-2 text-accent">Release Status</div>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="bms-filter-chip" th:classappend="${selectedStatus == ''} ? 'active'" th:href="@{/movies}">All</a>
+          <a class="bms-filter-chip" th:classappend="${selectedStatus == 'NOW_SHOWING'} ? 'active'"
+             th:href="@{/movies(status='NOW_SHOWING', language=${selectedLanguage}, genre=${selectedGenre}, format=${selectedFormat})}">Now Showing</a>
+          <a class="bms-filter-chip" th:classappend="${selectedStatus == 'UPCOMING'} ? 'active'"
+             th:href="@{/movies(status='UPCOMING', language=${selectedLanguage}, genre=${selectedGenre}, format=${selectedFormat})}">Coming Soon</a>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div class="bms-filter-card">
+        <div class="fw-semibold small mb-2 text-accent">Languages</div>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="bms-filter-chip" th:each="l : ${languages}"
+             th:classappend="${selectedLanguage == l} ? 'active'"
+             th:href="@{/movies(language=${selectedLanguage == l ? '' : l}, genre=${selectedGenre}, status=${selectedStatus}, format=${selectedFormat}, search=${search})}"
+             th:text="${l}">Tamil</a>
+        </div>
+      </div>
+
+      <!-- Genres -->
+      <div class="bms-filter-card">
+        <div class="fw-semibold small mb-2 text-accent">Genres</div>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="bms-filter-chip" th:each="g : ${genres}"
+             th:classappend="${selectedGenre == g} ? 'active'"
+             th:href="@{/movies(genre=${selectedGenre == g ? '' : g}, language=${selectedLanguage}, status=${selectedStatus}, format=${selectedFormat}, search=${search})}"
+             th:text="${g}">Action</a>
+        </div>
+      </div>
+
+      <!-- Formats -->
+      <div class="bms-filter-card">
+        <div class="fw-semibold small mb-2 text-accent">Format</div>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="bms-filter-chip" th:each="f : ${formats}"
+             th:classappend="${selectedFormat == f} ? 'active'"
+             th:href="@{/movies(format=${selectedFormat == f ? '' : f}, language=${selectedLanguage}, genre=${selectedGenre}, status=${selectedStatus}, search=${search})}"
+             th:text="${f}">2D</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT MOVIES GRID -->
+    <section class="col-lg-9">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <h4 class="fw-bold mb-0">
+          Movies in <span th:text="${selectedCity == 'All' ? 'India' : (selectedCity ?: 'Chennai')}">Chennai</span>
+          <span class="text-muted fs-6 fw-normal ms-1" th:text="'(' + ${#lists.size(movies)} + ')'">(42)</span>
+        </h4>
+        <form class="input-group input-group-sm" style="max-width:280px" th:action="@{/movies}" method="get">
+          <input class="form-control" type="search" name="search" th:value="${search}" placeholder="Filter by title, actor, director...">
+          <button class="btn btn-brand" type="submit"><i class="bi bi-search"></i></button>
+        </form>
+      </div>
+
+      <!-- Quick Language Pills -->
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <a class="bms-filter-chip rounded-pill" th:classappend="${selectedLanguage == ''} ? 'active'"
+           th:href="@{/movies(status=${selectedStatus}, genre=${selectedGenre}, format=${selectedFormat})}">All Languages</a>
+        <a class="bms-filter-chip rounded-pill" th:each="l : ${languages}"
+           th:classappend="${selectedLanguage == l} ? 'active'"
+           th:href="@{/movies(language=${l}, status=${selectedStatus}, genre=${selectedGenre}, format=${selectedFormat})}"
+           th:text="${l}">Tamil</a>
+      </div>
+
+      <!-- BookMyShow Coming Soon Banner -->
+      <a th:if="${selectedStatus != 'UPCOMING'}" th:href="@{/movies(status='UPCOMING')}"
+         class="smb-card p-3 mb-4 d-flex justify-content-between align-items-center text-decoration-none">
+        <div>
+          <span class="fw-bold fs-6 text-body">Coming Soon</span>
+          <span class="small text-muted ms-2" th:text="${upcomingCount} + ' upcoming blockbusters'">7 upcoming</span>
+        </div>
+        <span class="small fw-bold text-accent">Explore Upcoming Movies ›</span>
+      </a>
+
+      <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 justify-content-center g-4">
+        <div class="col" th:each="m : ${movies}">
+          <a class="bms-movie-card" th:href="@{/movies/{id}(id=${m.id})}">
+            <div class="bms-poster-frame">
+              <img th:src="${posterOf.posterOf(m)}" th:alt="${m.title}" loading="lazy">
+              <span class="bms-premiere-badge"
+                    th:if="${m.status.name() == 'UPCOMING'}">COMING SOON</span>
+              <span class="bms-format-tag"
+                    th:if="${m.status.name() == 'NOW_SHOWING' and m.formats != null and #strings.contains(m.formats,'IMAX')}">IMAX</span>
+              <div class="bms-rating-bar">
+                <span th:if="${m.status.name() == 'NOW_SHOWING'}">
+                  <i class="bi bi-star-fill bms-star me-1"></i>
+                  <span th:text="${m.rating != null ? m.rating + '/10' : '8.8/10'}">9.0/10</span>
+                </span>
+                <span th:if="${m.status.name() == 'UPCOMING'}">
+                  <i class="bi bi-hand-thumbs-up-fill bms-like me-1"></i>Interested
+                </span>
+                <span class="votes" th:text="${m.votes ?: '100K Votes'}">100K Votes</span>
+              </div>
+            </div>
+            <div class="bms-movie-meta">
+              <div class="bms-movie-title" th:text="${m.title}">Title</div>
+              <div class="bms-movie-sub">
+                <span class="bms-cert-pill" th:text="${m.certificate ?: 'UA'}">UA</span>
+                <span th:text="${m.language}">Tamil</span>
+              </div>
+              <div class="bms-movie-sub" th:text="${m.genre}">Action</div>
+            </div>
+          </a>
+        </div>
+        <div class="col-12 text-secondary text-center py-5" th:if="${#lists.isEmpty(movies)}">
+          <i class="bi bi-film display-6 d-block mb-2"></i>
+          No movies matched your filters. <a th:href="@{/movies}">Reset all filters</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/navbar :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1014"/><stop offset="1" stop-color="#120708"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="200" fill="url(#bg)"/>
+  <path d="M120 60 L180 60 L172 178 L128 178 Z" fill="#b3202a"/>
+  <rect x="118" y="48" width="64" height="16" rx="6" fill="#e6e6e6"/>
+  <rect x="136" y="24" width="28" height="26" rx="4" fill="#e6e6e6"/>
+  <rect x="128" y="92" width="44" height="30" rx="4" fill="#f3f3f7"/>
+  <text x="150" y="113" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#b3202a">COLA</text>
+  <text x="150" y="196" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" fill="#d9c37a">Cola (Large)</text>
+</svg>

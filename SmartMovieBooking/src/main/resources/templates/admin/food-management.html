@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/navbar :: head('Food Management')}"></head>
+<body class="admin-body d-flex flex-column min-vh-100">
+<link rel="stylesheet" th:href="@{/css/admin.css}">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<div class="admin-shell container-fluid px-0 flex-grow-1">
+    <div th:replace="~{fragments/sidebar :: sidebar('food')}"></div>
+    <main class="admin-content p-4">
+        <h4 class="mb-4"><i class="bi bi-cup-straw me-2"></i>Food Management</h4>
+        <div th:if="${message}" class="alert alert-success py-2 small" th:text="${message}">Saved</div>
+
+        <div class="row g-4">
+            <div class="col-lg-4">
+                <div class="smb-card p-4">
+                    <h6 class="mb-3" th:text="${editItem.id != null} ? 'Edit Food Item' : 'Add Food Item'">Add Food Item</h6>
+                    <form th:action="@{/admin/food/save}" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="id" th:value="${editItem.id}">
+                        <label class="form-label">Name *</label>
+                        <input class="form-control mb-2" name="name" th:value="${editItem.name}" required>
+                        <label class="form-label">Description</label>
+                        <textarea class="form-control mb-2" name="description" rows="2" th:text="${editItem.description}"></textarea>
+                        <label class="form-label">Category</label>
+                        <input class="form-control mb-2" name="category" th:value="${editItem.category}" placeholder="Snacks">
+                        <label class="form-label">Price (₹) *</label>
+                        <input class="form-control mb-2" type="number" step="0.01" min="1" name="price"
+                               th:value="${editItem.price}" required>
+                        <label class="form-label">Image (JPG, PNG, WebP)</label>
+                        <input class="form-control mb-2" type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-brand flex-fill"><i class="bi bi-save me-1"></i>Save Item</button>
+                            <a class="btn btn-outline-secondary" th:href="@{/admin/food}">Reset</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="smb-card p-3 mb-4">
+                    <h6 class="mb-3">Menu Items</h6>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead><tr><th>Image</th><th>Name</th><th>Category</th><th>Price</th><th class="text-end">Actions</th></tr></thead>
+                            <tbody>
+                            <tr th:each="i : ${items}">
+                                <td><img width="48" height="48" class="rounded" th:src="${imageOf.imageOf(i)}" alt="food"></td>
+                                <td th:text="${i.name}">Item</td>
+                                <td th:text="${i.category}">Snacks</td>
+                                <td th:text="'₹' + ${#numbers.formatDecimal(i.price,1,2)}">₹0</td>
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-outline-brand" th:href="@{/admin/food(edit=${i.id})}"><i class="bi bi-pencil"></i></a>
+                                    <form class="d-inline" th:action="@{/admin/food/{id}/delete(id=${i.id})}" method="post"
+                                          onsubmit="return confirm('Delete this food item?');">
+                                        <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(items)}"><td colspan="5" class="text-secondary">No food items yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="smb-card p-3">
+                    <h6 class="mb-3">Food Orders</h6>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead><tr><th>#</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+                            <tbody>
+                            <tr th:each="o : ${orders}">
+                                <td th:text="${o.id}">1</td>
+                                <td th:text="${o.user.name}">Customer</td>
+                                <td class="small" th:text="${#strings.listJoin(o.items.![foodItem.name + ' x' + quantity], ', ')}">Items</td>
+                                <td th:text="'₹' + ${#numbers.formatDecimal(o.totalAmount,1,2)}">₹0</td>
+                                <td>
+                                    <form class="d-flex gap-1" th:action="@{/admin/food/orders/{id}/status(id=${o.id})}" method="post">
+                                        <select class="form-select form-select-sm" name="status">
+                                            <option value="PLACED" th:selected="${o.status.name() == 'PLACED'}">Placed</option>
+                                            <option value="PREPARING" th:selected="${o.status.name() == 'PREPARING'}">Preparing</option>
+                                            <option value="READY" th:selected="${o.status.name() == 'READY'}">Ready</option>
+                                            <option value="CANCELLED" th:selected="${o.status.name() == 'CANCELLED'}">Cancelled</option>
+                                        </select>
+                                        <button class="btn btn-sm btn-outline-brand">Update</button>
+                                    </form>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(orders)}"><td colspan="5" class="text-secondary">No food orders yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<footer th:replace="~{fragments/navbar :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

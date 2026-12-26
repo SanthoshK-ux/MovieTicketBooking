@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f070c"/><stop offset="1" stop-color="#050508"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="50%">
+      <stop offset="0" stop-color="#e11d48" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#050508" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#050508" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#050508" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#050508" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)"/>
+  <rect width="300" height="450" fill="url(#glow)"/>
+  <circle cx="150" cy="180" r="78" fill="none" stroke="#cbd5e1" stroke-width="2" opacity=".5"/><circle cx="150" cy="180" r="46" fill="none" stroke="#e11d48" stroke-width="3" opacity=".8"/><line x1="150" y1="88" x2="150" y2="272" stroke="#cbd5e1" stroke-width="1.5" opacity=".5"/><line x1="58" y1="180" x2="242" y2="180" stroke="#cbd5e1" stroke-width="1.5" opacity=".5"/>
+  <rect y="210" width="300" height="240" fill="url(#fade)"/>
+  <rect x="18" y="18" width="150" height="24" rx="12" fill="rgba(0,0,0,0.6)" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="93" y="34" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#cbd5e1">UPCOMING · IMAX</text>
+  <text x="150" y="340" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="21" font-weight="900" letter-spacing="1.5" fill="#ffffff">MISSION: IMPOSSIBLE</text>
+  <text x="150" y="366" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.8" fill="#cbd5e1">THE FINAL RECKONING</text>
+  <line x1="65" y1="382" x2="235" y2="382" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>
+  <text x="150" y="405" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#cbd5e1">Action · Thriller · English</text>
+</svg>

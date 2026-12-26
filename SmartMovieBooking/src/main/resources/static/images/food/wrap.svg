@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2a12"/><stop offset="1" stop-color="#0d1207"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="200" fill="url(#bg)"/>
+  <path d="M70 120 Q150 70 230 120 L230 150 Q150 110 70 150 Z" fill="#e8c07a"/>
+  <path d="M70 150 Q150 110 230 150 L230 162 Q150 126 70 162 Z" fill="#d8a552"/>
+  <circle cx="120" cy="105" r="7" fill="#c23b22"/>
+  <circle cx="150" cy="92" r="7" fill="#43e97b"/>
+  <circle cx="180" cy="102" r="7" fill="#d4af37"/>
+  <text x="150" y="192" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" fill="#d9c37a">Paneer Tikka Wrap</text>
+</svg>

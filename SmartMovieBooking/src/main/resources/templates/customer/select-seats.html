@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/navbar :: head('Select Seats')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main class="container py-4 flex-grow-1">
+
+  <!-- Show Info Bar -->
+  <div class="smb-card p-3 mb-4 d-flex flex-wrap gap-3 align-items-center">
+    <img th:src="${poster}" style="width:56px;height:80px;object-fit:cover;border-radius:8px" alt="poster">
+    <div class="flex-grow-1">
+      <div class="fw-bold fs-5" th:text="${movie.title}">Movie</div>
+      <div class="text-muted small">
+        <i class="bi bi-geo-alt me-1"></i>
+        <span th:text="${theatre.name} + ' · ' + ${screen.name}"></span>
+        &nbsp;|&nbsp;
+        <i class="bi bi-calendar3 me-1"></i><span th:text="${show.showDate}"></span>
+        &nbsp;|&nbsp;
+        <i class="bi bi-clock me-1"></i><span th:text="${show.showTime}"></span>
+      </div>
+    </div>
+    <div class="text-end">
+      <div class="text-muted small">Booking fee</div>
+      <div class="fw-bold text-accent fs-5">Free</div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- SEAT GRID -->
+    <div class="col-lg-8">
+      <div class="smb-card p-4">
+        <div class="screen-label">S C R E E N</div>
+
+        <form id="seatForm" method="post" th:action="@{/booking/create}">
+          <input type="hidden" name="showId"  th:value="${show.id}">
+          <input type="hidden" name="seatIds" id="seatIdsInput" value="">
+
+          <!-- Hidden seat data -->
+          <div th:each="seat : ${seats}"
+               class="seat-data" style="display:none"
+               th:attr="data-seat-id=${seat.id},
+                        data-number=${seat.seatNumber},
+                        data-row=${seat.seatRow},
+                        data-booked=${bookedSeatIds.contains(seat.id)}">
+          </div>
+
+          <div class="seat-grid" id="seatGrid"></div>
+
+          <!-- Legend -->
+          <div class="d-flex flex-wrap gap-4 justify-content-center mt-4 small text-muted">
+            <span><i class="bi bi-square-fill me-1" style="color:var(--bg3)"></i>Available</span>
+            <span><i class="bi bi-square-fill me-1" style="color:var(--accent2)"></i>Premium</span>
+            <span><i class="bi bi-square-fill me-1" style="color:var(--accent2);opacity:.5"></i>Selected</span>
+            <span><i class="bi bi-square-fill me-1" style="color:var(--danger);opacity:.4"></i>Booked</span>
+          </div>
+
+          <div id="seatErr" class="alert alert-danger py-2 small mt-3 d-none">
+            Please select at least one seat.
+          </div>
+          <button type="submit" id="bookBtn"
+                  class="btn btn-brand w-100 py-2 mt-3 fw-bold fs-5"
+                  onclick="return submitSeats(event)">
+            <i class="bi bi-ticket-perforated me-2"></i>Confirm Free Booking
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- SUMMARY -->
+    <div class="col-lg-4">
+      <div class="smb-card p-4 sticky-top-custom">
+        <h6 class="fw-bold mb-3"><i class="bi bi-receipt me-1"></i>Booking Summary</h6>
+        <div id="summarySeats" class="text-muted small mb-2">No seats selected</div>
+        <div id="summaryNums"  class="mb-3 fw-semibold"></div>
+        <hr>
+        <div class="d-flex justify-content-between fs-5 fw-bold">
+          <span>Booking fee</span>
+          <span class="text-accent" id="totalAmt">₹0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/navbar :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+(function () {
+  const dataEls = Array.from(document.querySelectorAll('.seat-data'));
+  const grid    = document.getElementById('seatGrid');
+  const selected = new Map();
+
+  // Group by row
+  const rows = {};
+  dataEls.forEach(el => {
+    const r = parseInt(el.dataset.row);
+    (rows[r] = rows[r] || []).push(el);
+  });
+
+  Object.keys(rows).sort((a,b)=>a-b).forEach(r => {
+    const rowDiv = document.createElement('div');
+    rowDiv.className = 'seat-row';
+
+    // Row label
+    const lbl = document.createElement('span');
+    lbl.className = 'seat-row-label';
+    lbl.textContent = String.fromCharCode(65 + parseInt(r));
+    rowDiv.appendChild(lbl);
+
+    const mid = Math.floor(rows[r].length / 2);
+    rows[r].forEach((el, i) => {
+      if (i === mid) {
+        const g = document.createElement('span');
+        g.className = 'seat-gap';
+        rowDiv.appendChild(g);
+      }
+      const btn = document.createElement('button');
+      btn.type    = 'button';
+      btn.className = 'seat-btn';
+      btn.dataset.id    = el.dataset.seatId;
+      btn.dataset.price = el.dataset.price;
+      btn.dataset.num   = el.dataset.number;
+      btn.title = el.dataset.number;
+      btn.textContent = el.dataset.number.replace(/[A-Z]/,'');
+
+      const premium = parseInt(r) < 2;
+      const booked  = el.dataset.booked === 'true';
+
+      if (booked) {
+        btn.classList.add('booked'); btn.disabled = true;
+      } else if (premium) {
+        btn.classList.add('available', 'premium');
+      } else {
+        btn.classList.add('available');
+      }
+
+      btn.addEventListener('click', function () {
+        const id = this.dataset.id, num = this.dataset.num;
+        if (selected.has(id)) {
+          selected.delete(id);
+          this.classList.remove('selected');
+        } else {
+          selected.set(id, { num });
+          this.classList.add('selected');
+        }
+        render();
+      });
+      rowDiv.appendChild(btn);
+    });
+    grid.appendChild(rowDiv);
+  });
+
+  function render() {
+    const vals  = [...selected.values()];
+    document.getElementById('summarySeats').textContent =
+      vals.length ? vals.length + ' seat' + (vals.length>1?'s':'') + ' selected' : 'No seats selected';
+    document.getElementById('summaryNums').textContent = vals.map(x=>x.num).join(', ');
+    document.getElementById('totalAmt').textContent = 'Free';
+  }
+
+  window.submitSeats = function (e) {
+    if (selected.size === 0) {
+      document.getElementById('seatErr').classList.remove('d-none');
+      e.preventDefault(); return false;
+    }
+    document.getElementById('seatIdsInput').value = [...selected.keys()].join(',');
+    return true;
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Secrets — never commit
+.env
+*.env
+application-local.properties
+
+# Build output
+target/
+
+# Local JDK / Maven (downloaded by RUN.bat)
+jdk/
+mvn/
+mvn_tmp/
+jdk_tmp/
+
+# User uploads (binary content)
+uploads/
+
+# IDE
+.idea/
+*.iml
+.vscode/settings.json
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+*.log

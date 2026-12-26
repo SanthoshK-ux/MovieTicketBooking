@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Ensure MySQL Running",
+      "type": "shell",
+      "command": "if (-not (Get-NetTCPConnection -LocalPort 3306 -State Listen -ErrorAction SilentlyContinue)) { if (Test-Path 'C:\\xampp_new\\mysql\\bin\\mysqld.exe') { Start-Process 'C:\\xampp_new\\mysql\\bin\\mysqld.exe' -WindowStyle Hidden; Start-Sleep -Seconds 3 } }",
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Movie Ticket Booking (Maven)",
+      "type": "shell",
+      "command": "& '${workspaceFolder}\\mvn\\bin\\mvn.cmd' spring-boot:run -f '${workspaceFolder}\\pom.xml'",
+      "dependsOn": "Ensure MySQL Running",
+      "isBackground": true,
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run Unit Tests",
+      "type": "shell",
+      "command": "& '${workspaceFolder}\\mvn\\bin\\mvn.cmd' test -f '${workspaceFolder}\\pom.xml'",
+      "group": "test",
+      "presentation": {
+        "reveal": "always"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

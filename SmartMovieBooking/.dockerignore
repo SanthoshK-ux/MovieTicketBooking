@@ -1,0 +1,12 @@
+.git
+.idea
+.settings
+.vscode
+.env
+*.env
+*.log
+*.zip
+jdk/
+mvn/
+target/
+uploads/

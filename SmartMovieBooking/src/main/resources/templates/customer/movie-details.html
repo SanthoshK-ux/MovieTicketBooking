@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/navbar :: head('Movie Details')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main class="flex-grow-1">
+
+  <!-- MOVIE HERO BANNER -->
+  <div class="bms-hero"
+       th:style="'background-image:url(' + ${poster} + ')'">
+    <div class="hero-blur"></div>
+    <div class="container hero-content">
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        <span class="badge text-bg-warning px-2"
+              th:text="${movie.status.name()=='NOW_SHOWING'?'Now Showing':'Upcoming'}">Status</span>
+        <span class="badge badge-genre" th:if="${movie.genre}"          th:text="${movie.genre}">Genre</span>
+        <span class="badge badge-lang"  th:if="${movie.language}"       th:text="${movie.language}">Lang</span>
+        <span class="badge badge-genre" th:if="${movie.durationMinutes}"
+              th:text="${movie.durationMinutes + ' min'}">min</span>
+      </div>
+      <h2 class="fw-black text-white mb-2" th:text="${movie.title}">Title</h2>
+      <p class="text-white-50 col-lg-6 two-line" th:text="${movie.description}">Desc</p>
+      <p class="text-white-50 small" th:if="${movie.releaseDate}">
+        Release: <strong th:text="${movie.releaseDate}"></strong>
+      </p>
+    </div>
+  </div>
+
+  <div class="container py-4">
+    <div class="row g-4">
+
+      <!-- Poster + QR -->
+      <div class="col-md-3 d-none d-md-block">
+        <img th:src="${poster}" class="img-fluid rounded-3 shadow w-100"
+             style="max-height:360px;object-fit:cover" alt="poster">
+        <div class="smb-card p-3 mt-3 text-center">
+          <div class="small text-muted mb-2"><i class="bi bi-qr-code me-1"></i>Scan for details</div>
+          <div class="qr-box mx-auto">
+            <img th:src="@{/qr/movie/{id}(id=${movie.id})}" width="140" height="140" alt="QR">
+          </div>
+        </div>
+      </div>
+
+      <!-- Shows -->
+      <div class="col-md-9">
+        <div class="sec-header mb-3">
+          <h5><i class="bi bi-calendar3 me-2 text-accent"></i>Select Show &amp; Date</h5>
+        </div>
+
+        <div th:if="${#lists.isEmpty(shows)}" class="alert alert-info">
+          <i class="bi bi-info-circle me-1"></i>No shows scheduled yet. Check back soon.
+        </div>
+
+        <div th:each="s : ${shows}" class="smb-card p-3 mb-3">
+          <div class="row align-items-center g-3">
+            <div class="col-sm-5">
+              <div class="fw-bold fs-5">
+                <i class="bi bi-clock me-1 text-accent"></i>
+                <span th:text="${s.showTime}">18:00</span>
+              </div>
+              <div class="text-muted small" th:text="${s.showDate}">Date</div>
+              <div class="text-muted small mt-1">
+                <i class="bi bi-geo-alt me-1"></i>
+                <span th:text="${s.screen.theatre.name}"></span> ·
+                <span th:text="${s.screen.name}"></span>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="small text-muted mb-1">
+                <span th:text="${totalSeats[s.id] - bookedSeats[s.id]}">0</span> seats left of
+                <span th:text="${totalSeats[s.id]}">0</span>
+              </div>
+              <div class="progress" style="height:8px">
+                <div class="progress-bar"
+                     th:classappend="${(totalSeats[s.id]-bookedSeats[s.id]) < (totalSeats[s.id]*0.2)} ? 'bg-danger' : 'bg-success'"
+                     th:style="'width:' + ${totalSeats[s.id] > 0 ? ((totalSeats[s.id]-bookedSeats[s.id])*100/totalSeats[s.id]) : 0} + '%'">
+                </div>
+              </div>
+              <div class="fw-bold mt-2 text-accent"
+                   th:text="'₹' + ${#numbers.formatDecimal(s.price,1,2)}">₹220</div>
+            </div>
+            <div class="col-sm-3 text-sm-end">
+              <a th:if="${isLoggedIn and totalSeats[s.id] > 0}"
+                 class="btn btn-brand w-100"
+                 th:href="@{/booking/show/{id}(id=${s.id})}">
+                <i class="bi bi-ticket-perforated me-1"></i>Book
+              </a>
+              <a th:if="${!isLoggedIn and totalSeats[s.id] > 0}"
+                 class="btn btn-outline-brand w-100"
+                 th:href="@{/login}">Login to Book</a>
+              <span th:if="${totalSeats[s.id] == 0}" class="text-muted small">Seats unavailable</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+<footer th:replace="~{fragments/navbar :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

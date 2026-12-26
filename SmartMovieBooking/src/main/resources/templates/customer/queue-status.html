@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/navbar :: head('Queue Status')}"></head>
+<body class="customer-body d-flex flex-column min-vh-100">
+<link rel="stylesheet" th:href="@{/css/customer.css}">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<main class="container py-4 flex-grow-1">
+    <h4 class="mb-4"><i class="bi bi-list-ol me-2"></i>Food Counter Virtual Queue</h4>
+
+    <div class="row g-4">
+        <div class="col-md-5">
+            <div class="smb-card p-4 text-center">
+                <div class="small text-secondary">Now Serving</div>
+                <div class="queue-number" id="servingNumber"
+                     th:text="${serving != null} ? ${serving.queueNumber} : '—'">—</div>
+                <div class="small text-secondary" th:if="${serving != null}" th:text="${serving.user.name}">Customer</div>
+                <hr>
+                <div th:if="${myEntry != null}">
+                    <div class="small text-secondary">Your Queue Number</div>
+                    <div class="queue-number small" id="myNumber" th:text="'#' + ${myEntry.queueNumber}">#1</div>
+                    <div class="mt-2">Position in line: <strong id="myPosition" th:text="${myPosition}">1</strong></div>
+                    <div>Estimated wait: <strong id="myEta" th:text="${myEta} + ' minutes'">5 minutes</strong></div>
+                    <div class="progress mt-3">
+                        <div id="queueProgress" class="progress-bar bg-brand"
+                             th:style="'width:' + ${waitingCount == 0 ? 100 : (100 - (myPosition * 100 / (waitingCount + 1)))} + '%'"></div>
+                    </div>
+                    <form th:action="@{/queue/leave}" method="post" class="mt-3">
+                        <button class="btn btn-outline-danger btn-sm w-100">Leave Queue</button>
+                    </form>
+                </div>
+                <div th:if="${myEntry == null}">
+                    <p class="small text-secondary">Join the virtual queue and wait for your turn without standing in line.</p>
+                    <form th:action="@{/queue/join}" method="post">
+                        <button class="btn btn-brand w-100"><i class="bi bi-plus-circle me-1"></i>Join Queue</button>
+                    </form>
+                </div>
+                <div class="small text-secondary mt-3"><span id="waitingCount" th:text="${waitingCount}">0</span> customers waiting</div>
+            </div>
+        </div>
+        <div class="col-md-7">
+            <div class="smb-card p-4">
+                <h6>Live Queue</h6>
+                <div class="table-responsive">
+                    <table class="table table-sm table-borderless align-middle mb-0">
+                        <thead><tr><th>Number</th><th>Customer</th><th>Status</th></tr></thead>
+                        <tbody>
+                        <tr th:each="e : ${entries}">
+                            <td class="fw-bold" th:text="'#' + ${e.queueNumber}">1</td>
+                            <td th:text="${e.user.name}">Customer</td>
+                            <td><span class="badge"
+                                      th:classappend="${e.status.name() == 'WAITING'} ? 'text-bg-warning' : 'text-bg-info'"
+                                      th:text="${e.status}">WAITING</span></td>
+                        </tr>
+                        <tr th:if="${#lists.isEmpty(entries)}"><td colspan="3" class="text-secondary">The queue is empty.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="small text-secondary mt-3 mb-0">This page refreshes automatically every 10 seconds.</p>
+            </div>
+        </div>
+    </div>
+</main>
+<footer th:replace="~{fragments/navbar :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/virtual-queue.js}"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run Movie Ticket Booking",
+      "request": "launch",
+      "mainClass": "com.moviebooking.MovieBookingApplication",
+      "projectName": "smart-movie-booking",
+      "cwd": "${workspaceFolder}/SmartMovieBooking",
+      "preLaunchTask": "Ensure MySQL Running"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 200" width="300" height="200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2113"/><stop offset="1" stop-color="#120e07"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="200" fill="url(#bg)"/>
+  <path d="M105 90 L195 90 L180 175 L120 175 Z" fill="#e0b64d"/>
+  <path d="M120 175 L180 175 L176 150 L124 150 Z" fill="#c23b22"/>
+  <path d="M105 90 L195 90 Q195 70 175 78 Q172 52 150 62 Q146 42 128 56 Q120 44 108 62 Q90 54 92 78 Q72 74 105 90 Z"
+        fill="#fff4d6"/>
+  <text x="150" y="196" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="13" fill="#d9c37a">Classic Butter Popcorn</text>
+</svg>

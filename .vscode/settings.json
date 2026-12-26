@@ -1,0 +1,19 @@
+{
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.jdt.ls.java.home": "C:\\Users\\santh\\OneDrive\\Documents\\Desktop\\movies ticket booking\\SmartMovieBooking\\jdk",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-17",
+      "path": "C:\\Users\\santh\\OneDrive\\Documents\\Desktop\\movies ticket booking\\SmartMovieBooking\\jdk",
+      "default": true
+    }
+  ],
+  "maven.executable.path": "C:\\Users\\santh\\OneDrive\\Documents\\Desktop\\movies ticket booking\\SmartMovieBooking\\mvn\\bin\\mvn.cmd",
+  "terminal.integrated.env.windows": {
+    "JAVA_HOME": "C:\\Users\\santh\\OneDrive\\Documents\\Desktop\\movies ticket booking\\SmartMovieBooking\\jdk",
+    "M2_HOME": "C:\\Users\\santh\\OneDrive\\Documents\\Desktop\\movies ticket booking\\SmartMovieBooking\\mvn",
+    "Path": "C:\\Users\\santh\\OneDrive\\Documents\\Desktop\\movies ticket booking\\SmartMovieBooking\\jdk\\bin;C:\\Users\\santh\\OneDrive\\Documents\\Desktop\\movies ticket booking\\SmartMovieBooking\\mvn\\bin;${env:Path}"
+  },
+  "git.ignoreLimitWarning": true,
+  "java.configuration.updateBuildConfiguration": "interactive"
+}

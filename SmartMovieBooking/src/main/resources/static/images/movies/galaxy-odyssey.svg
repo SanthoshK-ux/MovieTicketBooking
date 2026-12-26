@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101a3a"/><stop offset="1" stop-color="#05070f"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#7ec8ff"/><stop offset="1" stop-color="#05070f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)"/>
+  <circle cx="220" cy="110" r="130" fill="url(#glow)" opacity=".5"/>
+  <circle cx="80" cy="90" r="4" fill="#fff"/><circle cx="140" cy="60" r="2.5" fill="#fff"/>
+  <circle cx="60" cy="150" r="3" fill="#fff"/><circle cx="250" cy="180" r="3" fill="#fff"/>
+  <circle cx="190" cy="40" r="2" fill="#fff"/><circle cx="40" cy="50" r="2" fill="#fff"/>
+  <ellipse cx="150" cy="200" rx="95" ry="26" fill="none" stroke="#4aa8ff" stroke-width="10" opacity=".85"/>
+  <circle cx="150" cy="200" r="34" fill="#d4af37"/>
+  <text x="150" y="330" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="34"
+        font-weight="800" fill="#f3f3f7">Galaxy Odyssey</text>
+  <text x="150" y="362" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="16"
+        fill="#9fb8d9">Sci-Fi · Now Showing</text>
+</svg>

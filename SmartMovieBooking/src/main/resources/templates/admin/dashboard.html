@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/navbar :: head('Admin Dashboard')}"></head>
+<body class="admin-body d-flex flex-column min-vh-100">
+<link rel="stylesheet" th:href="@{/css/admin.css}">
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+<div class="admin-shell container-fluid px-0 flex-grow-1">
+    <div th:replace="~{fragments/sidebar :: sidebar('dashboard')}"></div>
+    <main class="admin-content p-4">
+        <h4 class="mb-4"><i class="bi bi-speedometer2 me-2"></i>Admin Dashboard</h4>
+
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card smb-card"><div class="stat-icon"><i class="bi bi-film"></i></div>
+                    <div><div class="stat-value" th:text="${totalMovies}">0</div><div class="stat-label">Total Movies</div></div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card smb-card"><div class="stat-icon"><i class="bi bi-people"></i></div>
+                    <div><div class="stat-value" th:text="${totalCustomers}">0</div><div class="stat-label">Total Customers</div></div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card smb-card"><div class="stat-icon"><i class="bi bi-ticket-perforated"></i></div>
+                    <div><div class="stat-value" th:text="${totalBookings}">0</div><div class="stat-label">Total Bookings</div></div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card smb-card"><div class="stat-icon"><i class="bi bi-calendar3"></i></div>
+                    <div><div class="stat-value" th:text="${totalShows}">0</div><div class="stat-label">Total Shows</div></div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card smb-card"><div class="stat-icon"><i class="bi bi-cup-straw"></i></div>
+                    <div><div class="stat-value" th:text="${totalFoodOrders}">0</div><div class="stat-label">Food Orders</div></div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card smb-card"><div class="stat-icon"><i class="bi bi-list-ol"></i></div>
+                    <div><div class="stat-value" th:text="${activeQueue}">0</div><div class="stat-label">Active Queue</div></div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card smb-card"><div class="stat-icon"><i class="bi bi-qr-code-scan"></i></div>
+                    <div><div class="stat-value" th:text="${#lists.size(scans)}">0</div><div class="stat-label">Ticket Scans</div></div></div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card smb-card"><div class="stat-icon"><i class="bi bi-chat-star"></i></div>
+                    <div><div class="stat-value" th:text="${#lists.size(feedback)}">0</div><div class="stat-label">Feedback Items</div></div></div>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-lg-8">
+                <div class="smb-card p-3 h-100">
+                    <h6 class="mb-3">Booking Statistics (last 7 days)</h6>
+                    <canvas id="bookingsChart" height="120"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="smb-card p-3 h-100">
+                    <h6 class="mb-3">Recent Food Orders</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li th:each="o : ${foodOrders}" class="border-bottom py-1 d-flex justify-content-between">
+                            <span th:text="'#' + ${o.id} + ' · ' + ${o.user.name}">Order</span>
+                            <span th:text="'₹' + ${#numbers.formatDecimal(o.totalAmount,1,2)}">₹0</span>
+                        </li>
+                        <li th:if="${#lists.isEmpty(foodOrders)}" class="text-secondary py-1">No food orders yet.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="smb-card p-3">
+                    <h6 class="mb-3">Recent Bookings</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-borderless align-middle mb-0">
+                            <thead><tr><th>Customer</th><th>Movie</th><th>Seats</th><th>Status</th></tr></thead>
+                            <tbody>
+                            <tr th:each="b : ${recentBookings}">
+                                <td th:text="${b.user.name}">Name</td>
+                                <td th:text="${b.show.movie.title}">Movie</td>
+                                <td class="small" th:text="${#strings.listJoin(b.seats.![seatNumber], ', ')}">A1, B2</td>
+                                <td><span class="badge" th:classappend="${b.status.name() == 'CONFIRMED'} ? 'text-bg-success' : 'text-bg-warning'"
+                                          th:text="${b.status}">CONFIRMED</span></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(recentBookings)}"><td colspan="4" class="text-secondary">No bookings yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="smb-card p-3">
+                    <h6 class="mb-3">Ticket Scan History</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-borderless align-middle mb-0">
+                            <thead><tr><th>Ticket</th><th>Scans</th><th>Status</th><th>Last Scan</th></tr></thead>
+                            <tbody>
+                            <tr th:each="t : ${scans}">
+                                <td th:text="${t.booking.show.movie.title}">Movie</td>
+                                <td th:text="${t.scanCount}">1</td>
+                                <td th:text="${t.status}">USED</td>
+                                <td th:text="${t.lastScanAt}">Time</td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(scans)}"><td colspan="4" class="text-secondary">No scans recorded yet.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12">
+                <div class="smb-card p-3">
+                    <h6 class="mb-3">Latest Customer Feedback</h6>
+                    <ul class="list-unstyled small mb-0">
+                        <li class="border-bottom py-2" th:each="f : ${feedback}">
+                            <strong th:text="${f.user.name}">Customer</strong>
+                            <span class="text-secondary" th:text="' · ' + ${f.createdAt}"></span>
+                            <span class="ms-2" th:if="${f.movieRating != null}"
+                                  th:text="'Movie ' + ${f.movieRating} + '/5 · Theatre ' + ${f.theatreRating} + '/5 · Food ' + ${f.foodRating} + '/5'"></span>
+                            <div th:if="${f.comment != null}" th:text="${f.comment}"></div>
+                        </li>
+                        <li th:if="${#lists.isEmpty(feedback)}" class="text-secondary py-2">No feedback yet.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<footer th:replace="~{fragments/navbar :: footer}"></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script th:inline="javascript">
+    const labels = /*[[${chartLabels}]]*/ [];
+    const values = /*[[${chartValues}]]*/ [];
+    new Chart(document.getElementById('bookingsChart'), {
+        type: 'bar',
+        data: {labels: labels, datasets: [{label: 'Bookings', data: values, backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()}]},
+        options: {plugins: {legend: {display: false}}, scales: {y: {beginAtZero: true, ticks: {stepSize: 1}}}}
+    });
+</script>
+</body>
+</html>
