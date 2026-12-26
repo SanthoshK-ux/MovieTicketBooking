@@ -9,11 +9,10 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
-import java.util.Optional;
+import static org.mockito.Mockito.*;
 
 class DataSeederTest {
 
@@ -36,17 +35,18 @@ class DataSeederTest {
 
     @Test
     void adminPasswordDefaultsToAdmin123WhenNotSet() throws Exception {
-        UserRepository users = mock(UserRepository.class);
+        UserRepository users     = mock(UserRepository.class);
+        MovieRepository movies   = mock(MovieRepository.class);
+
         when(users.findByEmail("admin@smartmovie.com")).thenReturn(Optional.empty());
         when(users.findByEmail("customer@smartmovie.com")).thenReturn(Optional.of(new User()));
-        MovieRepository movies = mock(MovieRepository.class);
-        when(movies.count()).thenReturn(1L); // skip seeding
+        when(movies.count()).thenReturn(1L);   // skip full seeding
         when(movies.findAll()).thenReturn(List.of());
 
         PasswordEncoder encoder = mock(PasswordEncoder.class);
-        when(encoder.encode("admin123")).thenReturn("hashed_admin123");
+        when(encoder.encode("admin123")).thenReturn("hashed");
 
-        // No exception should be thrown when ADMIN_PASSWORD is blank (defaults to admin123)
+        // Must NOT throw — blank password should fall back to "admin123"
         new DataSeeder().seed(
                 users,
                 movies,
@@ -56,7 +56,10 @@ class DataSeederTest {
                 mock(SeatRepository.class),
                 mock(FoodRepository.class),
                 encoder,
-                "" // blank password → should use default "admin123"
+                ""          // blank → default "admin123"
         ).run();
+
+        verify(encoder).encode("admin123");
+        verify(users).save(any(User.class));
     }
 }
