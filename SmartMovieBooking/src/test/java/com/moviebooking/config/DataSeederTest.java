@@ -34,19 +34,19 @@ class DataSeederTest {
     }
 
     @Test
-    void adminPasswordDefaultsToAdmin123WhenNotSet() throws Exception {
-        UserRepository users     = mock(UserRepository.class);
-        MovieRepository movies   = mock(MovieRepository.class);
+    void adminPasswordDefaultsToAdmin123WhenBlank() throws Exception {
+        UserRepository  users   = mock(UserRepository.class);
+        MovieRepository movies  = mock(MovieRepository.class);
 
         when(users.findByEmail("admin@smartmovie.com")).thenReturn(Optional.empty());
         when(users.findByEmail("customer@smartmovie.com")).thenReturn(Optional.of(new User()));
-        when(movies.count()).thenReturn(1L);   // skip full seeding
+        when(movies.count()).thenReturn(1L);
         when(movies.findAll()).thenReturn(List.of());
 
         PasswordEncoder encoder = mock(PasswordEncoder.class);
         when(encoder.encode("admin123")).thenReturn("hashed");
 
-        // Must NOT throw — blank password should fall back to "admin123"
+        // No exception — blank password must fall back to "admin123"
         new DataSeeder().seed(
                 users,
                 movies,
@@ -56,7 +56,7 @@ class DataSeederTest {
                 mock(SeatRepository.class),
                 mock(FoodRepository.class),
                 encoder,
-                ""          // blank → default "admin123"
+                ""
         ).run();
 
         verify(encoder).encode("admin123");
