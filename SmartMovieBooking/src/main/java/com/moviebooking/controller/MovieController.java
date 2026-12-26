@@ -30,19 +30,40 @@ public class MovieController {
     @GetMapping("/")
     public String home(Model model,
                        @RequestParam(required = false) String search,
-                       @RequestParam(required = false) String genre) {
-        List<Movie> all       = movieService.listForCustomers(search, genre, null);
+                       @RequestParam(required = false) String genre,
+                       @RequestParam(required = false) String language,
+                       @RequestParam(required = false) String format) {
+        List<Movie> all        = movieService.listForCustomers(search, genre, null);
         List<Movie> nowShowing = all.stream().filter(m -> m.getStatus() == MovieStatus.NOW_SHOWING).toList();
         List<Movie> upcoming   = all.stream().filter(m -> m.getStatus() == MovieStatus.UPCOMING).toList();
         List<Movie> featured   = nowShowing.isEmpty() ? all.stream().limit(3).toList()
                                                       : nowShowing.stream().limit(3).toList();
-        model.addAttribute("nowShowing",    nowShowing);
-        model.addAttribute("upcoming",      upcoming);
-        model.addAttribute("featured",      featured);
-        model.addAttribute("hasFeatured",   !featured.isEmpty());
-        model.addAttribute("genres",        movieService.allGenres());
-        model.addAttribute("search",        search == null ? "" : search);
-        model.addAttribute("selectedGenre", genre  == null ? "" : genre);
+
+        // Collect all languages and formats for filter strip
+        java.util.Set<String> langs   = new java.util.LinkedHashSet<>();
+        java.util.Set<String> formats = new java.util.LinkedHashSet<>();
+        all.forEach(m -> {
+            if (m.getLanguage() != null && !m.getLanguage().isBlank()) langs.add(m.getLanguage());
+            if (m.getFormats()  != null && !m.getFormats().isBlank())  {
+                for (String f : m.getFormats().split(",")) {
+                    String t = f.trim();
+                    if (!t.isEmpty()) formats.add(t);
+                }
+            }
+        });
+
+        model.addAttribute("nowShowing",       nowShowing);
+        model.addAttribute("upcoming",         upcoming);
+        model.addAttribute("featured",         featured);
+        model.addAttribute("hasFeatured",      !featured.isEmpty());
+        model.addAttribute("genres",           movieService.allGenres());
+        model.addAttribute("languages",        langs);
+        model.addAttribute("formats",          formats);
+        model.addAttribute("search",           search   == null ? "" : search);
+        model.addAttribute("selectedGenre",    genre    == null ? "" : genre);
+        model.addAttribute("selectedLanguage", language == null ? "" : language);
+        model.addAttribute("selectedFormat",   format   == null ? "" : format);
+        model.addAttribute("posterOf",         movieService);   // ← this was missing
         return "customer/dashboard";
     }
 
@@ -56,6 +77,7 @@ public class MovieController {
         model.addAttribute("search",         search == null ? "" : search);
         model.addAttribute("selectedGenre",  genre  == null ? "" : genre);
         model.addAttribute("selectedStatus", status == null ? "" : status);
+        model.addAttribute("posterOf",       movieService);
         return "customer/movies";
     }
 
