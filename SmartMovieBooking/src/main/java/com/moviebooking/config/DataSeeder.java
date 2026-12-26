@@ -33,15 +33,11 @@ public class DataSeeder {
                            SeatRepository seats,
                            FoodRepository food,
                            PasswordEncoder encoder,
-                           @Value("${ADMIN_PASSWORD:}") String adminPassword,
-                           @Value("${RENDER:false}") boolean renderEnvironment) {
+                           @Value("${ADMIN_PASSWORD:}") String adminPassword) {
         return args -> {
             if (users.findByEmail(ADMIN_EMAIL).isEmpty()) {
-                if (renderEnvironment && adminPassword.isBlank()) {
-                    throw new IllegalStateException(
-                            "ADMIN_PASSWORD must be set in the Render environment before the first startup.");
-                }
-                String password = adminPassword.isBlank() ? "admin123" : adminPassword;
+                // Use ADMIN_PASSWORD if set, otherwise default to "admin123"
+                String password = (adminPassword == null || adminPassword.isBlank()) ? "admin123" : adminPassword;
                 users.save(new User("Smart Admin", ADMIN_EMAIL, encoder.encode(password), Role.ADMIN));
             }
             if (users.findByEmail(CUSTOMER_EMAIL).isEmpty()) {
